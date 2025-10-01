@@ -1,0 +1,119 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #000;
+  color: #fff;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* Headings glow */
+h1, h2 {
+  color: #fff;
+  text-shadow: 0 0 10px #fff, 0 0 20px #fff;
+}
+
+/* Normal text */
+p {
+  color: #ddd;
+  text-shadow: none;
+}
+
+/* Screens */
+.screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Spinner */
+.spinner {
+  margin-top: 20px;
+  border: 6px solid #111;
+  border-top: 6px solid #fff;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  box-shadow: 0 0 15px #fff, 0 0 30px #fff;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Game board */
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, 100px);
+  grid-gap: 10px;
+  justify-content: center;
+  margin: 20px auto;
+}
+
+.card {
+  width: 100px;
+  height: 100px;
+  background: #111;
+  border: 2px solid #fff;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40px;
+  color: white;
+}
+
+.card.flipped {
+  background: #000;
+  text-shadow: 0 0 10px #fff, 0 0 20px #fff;
+  box-shadow: 0 0 15px limegreen, 0 0 30px limegreen; /* Green glow */
+}
+
+/* Wish */
+.wish {
+  margin-top: 30px;
+  font-size: 1.2em;
+  animation: fadeIn 2s ease-in-out;
+  padding: 20px;
+  border: 2px solid limegreen;
+  border-radius: 10px;
+  box-shadow: 0 0 20px limegreen, 0 0 40px limegreen;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Falling animation */
+.fall {
+  position: fixed;
+  top: -50px;
+  font-size: 2rem;
+  animation: fallAnim 3s linear forwards;
+}
+@keyframes fallAnim {
+  to { transform: translateY(110vh); }
+}
+
+/* Footer */
+footer {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: mediumspringgreen; /* cyan-green */
+  font-weight: bold;
+  text-shadow: 0 0 10px mediumspringgreen, 0 0 20px mediumspringgreen;
+  transition: color 0.3s, text-shadow 0.3s;
+}
+footer:hover {
+  color: #fff;
+  text-shadow: 0 0 20px mediumspringgreen, 0 0 40px mediumspringgreen;
+}
